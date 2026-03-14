@@ -1,0 +1,26 @@
+[project]
+name = "ai-orchestrator"
+version = "0.1.0"
+description = "AI Orchestrator for SEO Audit Pipeline"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=0.2.14",
+    "langgraph-checkpoint-postgres>=2.0.0",
+    "qdrant-client>=1.11.3",
+    "sentence-transformers>=3.1.0",
+    "weasyprint>=62.3",
+    "pydantic>=2.9.2",
+    "pydantic-settings>=2.2.1",
+    "psycopg2-binary>=2.9.9",
+    "redis>=5.1.1",
+    "httpx>=0.27.0",
+    "beautifulsoup4>=4.12.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

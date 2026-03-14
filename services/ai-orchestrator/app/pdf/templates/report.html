@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SEO Audit Report - {{ website.domain }}</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #333; }
+        .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 30px; }
+        .score-box { background: #f4f4f4; padding: 20px; border-radius: 8px; text-align: center; }
+        .score { font-size: 48px; font-weight: bold; color: #2563eb; }
+        h1, h2, h3 { color: #1e3a8a; }
+        .finding { margin-bottom: 20px; padding: 15px; border-left: 4px solid #ef4444; background: #fff1f2; }
+        .finding.approved { border-left-color: #10b981; background: #ecfdf5; }
+        .recommendation { font-style: italic; color: #4b5563; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>SEO Audit & Action Plan</h1>
+        <p>Prepared for: <strong>{{ website.domain }}</strong></p>
+        <p>Date: {{ audit.created_at.strftime('%Y-%m-%d') }}</p>
+    </div>
+
+    <div class="score-box">
+        <h2>Overall Health Score</h2>
+        <div class="score">{{ audit.health_score }} / 100</div>
+    </div>
+
+    <h2>Executive Summary</h2>
+    <p>This report details the findings of the automated AI SEO analysis...</p>
+
+    <h2>Action Items</h2>
+    {% for item in action_items %}
+    <div class="finding {% if item.approval_status == 'APPROVED' %}approved{% endif %}">
+        <h3>{{ item.issue_type }} - {{ item.severity }}</h3>
+        <p><strong>Diagnosis:</strong> {{ item.diagnosis }}</p>
+        <p class="recommendation"><strong>AI Recommendation:</strong> {{ item.ai_recommendation }}</p>
+        <p>Status: <strong>{{ item.approval_status }}</strong></p>
+    </div>
+    {% endfor %}
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Universal
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Node.js/JavaScript/TypeScript
+node_modules/
+dist/
+build/
+*.log
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Go
+*.exe
+*.test
+vendor/
+*.out
+
+# Docker
+.dockerignore
+Dockerfile*
+
+# Terraform
+.terraform/
+*.tfstate*
+*.tfvars
+.terraform.lock.hcl
